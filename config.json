@@ -1,0 +1,234 @@
+{
+  "activation": {
+    "mode": "wake_word",
+    "wake_words": [
+      "jarvis",
+      "hey jarvis",
+      "jarvis",
+      "jarvi",
+      "arvis",
+      "javis",
+      "jervis",
+      "travis",
+      "charvis",
+      "harvis"
+    ],
+    "wake_window_seconds": 1.5,
+    "clap_threshold": 0.35,
+    "quiet_threshold": 0.08,
+    "min_gap": 0.12,
+    "max_gap": 0.7,
+    "cooldown": 1.5,
+    "clap_launches_directly": true,
+    "sleep_after_silence": 5,
+    "require_wake_word": true
+  },
+  "assistant": {
+    "name": "Jarvis",
+    "user_name": "Shlok",
+    "greeting": "Yes boss?",
+    "farewell": "Goodbye, Boss. Shutting down. See you soon."
+  },
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash-lite",
+    "max_tokens": 300,
+    "api_key": "",
+    "fallback_model": "gemini-2.5-flash"
+  },
+  "voice": {
+    "whisper_model": "base",
+    "record_seconds": 5,
+    "language": "en",
+    "speak_aloud": true,
+    "tts_rate": 180,
+    "silence_threshold": 0.02,
+    "max_seconds": 8,
+    "start_timeout": 2.5,
+    "silence_hang": 0.8
+  },
+  "double_clap_action": {
+    "type": "workspace",
+    "target": "daily"
+  },
+  "stop_words": [
+    "stop",
+    "bye",
+    "goodbye",
+    "that's all",
+    "go to sleep",
+    "never mind"
+  ],
+  "command_replies": [
+    "On it, Boss.",
+    "Right away, Boss.",
+    "You got it, Boss.",
+    "Consider it done.",
+    "Sure thing, Boss."
+  ],
+  "apps": {
+    "claude": "%LOCALAPPDATA%\\AnthropicClaude\\claude.exe",
+    "antigravity": "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "code": "code",
+    "notepad": "notepad.exe",
+    "whatsapp": "whatsapp://",
+    "spotify": "spotify:",
+    "calculator": "calc.exe",
+    "explorer": "explorer.exe"
+  },
+  "workspaces": {
+    "daily": [
+      {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://claude.ai"
+      },
+      {
+        "type": "app",
+        "target": "antigravity"
+      },
+      {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://sheets.google.com"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "phrases": [
+        "open claude"
+      ],
+      "reply": "Opening Claude in Chrome, Boss.",
+      "action": {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://claude.ai"
+      }
+    },
+    {
+      "phrases": [
+        "open antigravity"
+      ],
+      "reply": "Firing up Antigravity, Boss.",
+      "action": {
+        "type": "app",
+        "target": "antigravity"
+      }
+    },
+    {
+      "phrases": [
+        "open sheets",
+        "open google sheets",
+        "open spreadsheet",
+        "open spreadsheets",
+        "open google spreadsheets"
+      ],
+      "reply": "Opening Google Sheets in Chrome, Boss.",
+      "action": {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://sheets.google.com"
+      }
+    },
+    {
+      "phrases": [
+        "open chrome",
+        "open browser"
+      ],
+      "reply": "Opening Chrome now.",
+      "action": {
+        "type": "app",
+        "target": "chrome"
+      }
+    },
+    {
+      "phrases": [
+        "start my day",
+        "open my workspace",
+        "open everything"
+      ],
+      "reply": "Setting up your workspace, Boss. Here we go.",
+      "action": {
+        "type": "workspace",
+        "target": "daily"
+      }
+    },
+    {
+      "phrases": [
+        "open whatsapp",
+        "open whatsup",
+        "open whats app"
+      ],
+      "reply": "Opening WhatsApp, Boss.",
+      "action": {
+        "type": "app",
+        "target": "whatsapp"
+      }
+    },
+    {
+      "phrases": [
+        "open spotify",
+        "play spotify",
+        "play music",
+        "play a song",
+        "play song"
+      ],
+      "reply": "Opening Spotify, Boss.",
+      "action": {
+        "type": "app",
+        "target": "spotify"
+      }
+    },
+    {
+      "phrases": [
+        "open youtube"
+      ],
+      "reply": "Opening YouTube in Chrome, Boss.",
+      "action": {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://youtube.com"
+      }
+    },
+    {
+      "phrases": [
+        "open chatgpt",
+        "open chat gpt",
+        "open gpt"
+      ],
+      "reply": "Opening ChatGPT in Chrome, Boss.",
+      "action": {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://chatgpt.com"
+      }
+    },
+    {
+      "phrases": [
+        "open github",
+        "open git hub"
+      ],
+      "reply": "Opening GitHub in Chrome, Boss.",
+      "action": {
+        "type": "url",
+        "browser": "chrome",
+        "target": "https://github.com"
+      }
+    },
+    {
+      "phrases": [
+        "open file explorer",
+        "open explorer",
+        "open files",
+        "open my files"
+      ],
+      "reply": "Opening File Explorer, Boss.",
+      "action": {
+        "type": "app",
+        "target": "explorer"
+      }
+    }
+  ]
+}
